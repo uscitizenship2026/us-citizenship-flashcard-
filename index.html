@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Citizenship Test 2026-2027 — 128 Flashcards</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0C3060;
+    --gold: #C9A84C;
+    --gold-light: #FDF8EE;
+    --bg: #F5F5F0;
+    --white: #FFFFFF;
+    --text: #282828;
+    --gray: #888;
+    --green: #2d7a4e;
+    --red: #c0392b;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  header h1 { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+  header h1 span { color: var(--gold); }
+  .header-stats {
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .stat-badge {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .stat-badge b { color: var(--gold); }
+
+  /* ── CONTROLS BAR ── */
+  .controls {
+    background: white;
+    padding: 12px 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+    position: sticky; top: 57px; z-index: 90;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  select {
+    padding: 8px 12px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: white;
+    cursor: pointer;
+    flex: 1;
+    min-width: 180px;
+    max-width: 320px;
+  }
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-navy { background: var(--navy); color: white; }
+  .btn-navy:hover { background: #1a4a8a; }
+  .btn-gold { background: var(--gold); color: white; }
+  .btn-gold:hover { background: #b8962a; }
+  .btn-outline { background: white; color: var(--navy); border: 1.5px solid var(--navy); }
+  .btn-outline:hover { background: var(--gold-light); }
+  .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: white;
+    padding: 8px 20px;
+    border-bottom: 1px solid #eee;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-bottom: 5px;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #eee;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy), var(--gold));
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+
+  /* ── MAIN CARD AREA ── */
+  .card-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    min-height: calc(100vh - 200px);
+  }
+  .card-counter {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .card-counter span { color: var(--navy); }
+
+  /* ── FLASHCARD ── */
+  .card-scene {
+    width: 100%;
+    max-width: 580px;
+    perspective: 1000px;
+    margin-bottom: 20px;
+  }
+  .card {
+    width: 100%;
+    min-height: 280px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border-radius: 20px;
+  }
+  .card.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  .card-front {
+    background: var(--navy);
+    color: white;
+    justify-content: space-between;
+  }
+  .card-back {
+    background: var(--gold-light);
+    border: 2px solid var(--gold);
+    color: var(--text);
+    transform: rotateY(180deg);
+    justify-content: space-between;
+  }
+
+  .card-cat-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    align-self: flex-start;
+  }
+  .card-back .card-cat-badge {
+    background: var(--navy);
+    color: var(--gold);
+  }
+
+  .card-q-num {
+    font-size: 0.75rem;
+    opacity: 0.6;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .card-question {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.5;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .card-hint {
+    font-size: 0.75rem;
+    opacity: 0.5;
+    text-align: center;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .answer-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .answer-en {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.5;
+    margin-bottom: 14px;
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+  }
+  .answer-vi {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #555;
+    line-height: 1.5;
+    padding-top: 12px;
+    border-top: 1px dashed var(--gold);
+  }
+
+  /* ── ACTION BUTTONS ── */
+  .action-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+    max-width: 580px;
+    margin-bottom: 16px;
+  }
+  .action-row .btn {
+    flex: 1;
+    padding: 12px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-wrong {
+    background: #fdecea;
+    color: var(--red);
+    border: 2px solid #f5c6c6;
+  }
+  .btn-wrong:hover { background: #f8d0cc; }
+  .btn-correct {
+    background: #e8f5ee;
+    color: var(--green);
+    border: 2px solid #b7dfca;
+  }
+  .btn-correct:hover { background: #cceedd; }
+  .btn-skip {
+    background: white;
+    color: var(--gray);
+    border: 2px solid #ddd;
+    max-width: 100px;
+  }
+
+  /* ── NAV BUTTONS ── */
+  .nav-row {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 580px;
+    justify-content: center;
+  }
+  .nav-row .btn {
+    flex: 1;
+    max-width: 140px;
+    border-radius: 10px;
+  }
+
+  /* ── COMPLETION SCREEN ── */
+  .completion {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .completion.active { display: flex; }
+  .completion .emoji { font-size: 4rem; margin-bottom: 16px; }
+  .completion h2 { color: var(--navy); font-size: 1.5rem; margin-bottom: 8px; }
+  .completion p { color: var(--gray); margin-bottom: 24px; line-height: 1.6; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+  .score-box {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .score-box .num { font-size: 1.8rem; font-weight: 800; }
+  .score-box .lbl { font-size: 0.72rem; color: var(--gray); margin-top: 4px; }
+  .score-box.green .num { color: var(--green); }
+  .score-box.red .num { color: var(--red); }
+  .score-box.blue .num { color: var(--navy); }
+
+  /* ── SIDEBAR / CARD LIST ── */
+  .sidebar-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .sidebar-toggle:hover { background: var(--gold); transform: scale(1.1); }
+
+  .sidebar {
+    position: fixed;
+    right: -340px;
+    top: 0;
+    width: 320px;
+    height: 100vh;
+    background: white;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s ease;
+    overflow: hidden;
+  }
+  .sidebar.open { right: 0; }
+  .sidebar-header {
+    background: var(--navy);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .sidebar-header h3 { font-size: 0.95rem; }
+  .sidebar-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .sidebar-list {
+    overflow-y: auto;
+    flex: 1;
+    padding: 8px 0;
+  }
+  .sidebar-item {
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.1s;
+  }
+  .sidebar-item:hover { background: var(--gold-light); }
+  .sidebar-item.active { background: var(--gold-light); border-left: 3px solid var(--gold); }
+  .sidebar-item .num {
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #eee;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .sidebar-item .num.correct { background: #d4edda; color: var(--green); }
+  .sidebar-item .num.wrong { background: #f8d7da; color: var(--red); }
+  .sidebar-item .q-preview {
+    font-size: 0.78rem;
+    color: var(--gray);
+    line-height: 1.3;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  /* ── OVERLAY ── */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 250;
+  }
+  .overlay.active { display: block; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    header h1 { font-size: 0.88rem; }
+    .card-question { font-size: 1.05rem; }
+    .answer-en { font-size: 1rem; }
+    .action-row .btn { font-size: 0.82rem; }
+    .card-face { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>🇺🇸 US Citizenship Test <span>2026–2027</span><br>
+  <small style="font-weight:400;opacity:.8">128 Civics Flashcards · USCIS 2020 Version</small></h1>
+  <div class="header-stats">
+    <div class="stat-badge">✅ <b id="hCorrect">0</b> Đúng</div>
+    <div class="stat-badge">❌ <b id="hWrong">0</b> Sai</div>
+    <div class="stat-badge">📋 <b id="hLeft">128</b> Còn lại</div>
+  </div>
+</header>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <select id="catFilter" onchange="applyFilter()">
+    <option value="all">📚 Tất cả chủ đề (128 câu)</option>
+    <option value="A: Principles of American Government">A: Principles of Government (Q1–15)</option>
+    <option value="B: System of Government">B: System of Government (Q16–62)</option>
+    <option value="C: Rights & Responsibilities">C: Rights & Responsibilities (Q63–72)</option>
+    <option value="D: Colonial Period & Independence">D: Colonial & Independence (Q73–89)</option>
+    <option value="E: American History 1800s">E: American History 1800s (Q90–99)</option>
+    <option value="F: Recent American History">F: Recent History (Q100–117)</option>
+    <option value="G: Symbols & Holidays">G: Symbols & Holidays (Q118–128)</option>
+    <option value="wrong">❌ Câu trả lời sai</option>
+  </select>
+  <button class="btn btn-gold btn-sm" onclick="shuffleDeck()">🔀 Xáo bài</button>
+  <button class="btn btn-outline btn-sm" onclick="resetAll()">↺ Làm lại</button>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-info">
+    <span id="progressText">Câu 1 / 128</span>
+    <span id="progressPct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+</div>
+
+<!-- MAIN CARD AREA -->
+<div class="card-area" id="cardArea">
+  <div class="card-counter">Câu <span id="curNum">1</span> / <span id="totalNum">128</span></div>
+
+  <!-- FLASHCARD -->
+  <div class="card-scene">
+    <div class="card" id="flashcard" onclick="flipCard()">
+      <!-- FRONT -->
+      <div class="card-face card-front">
+        <div>
+          <div class="card-cat-badge" id="catBadge">Category</div>
+          <div class="card-q-num" id="qNum">QUESTION 1</div>
+          <div class="card-question" id="qText">Loading...</div>
+        </div>
+        <div class="card-hint">👆 Tap to reveal answer</div>
+      </div>
+      <!-- BACK -->
+      <div class="card-face card-back">
+        <div>
+          <div class="card-cat-badge" id="catBadgeBack">Category</div>
+          <div class="answer-label">✅ Answer / Đáp án</div>
+          <div class="answer-en" id="answerEn">...</div>
+        </div>
+        <div>
+          <div class="answer-vi" id="answerVi">...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS (shown after flip) -->
+  <div class="action-row" id="actionRow" style="display:none;">
+    <button class="btn btn-wrong" onclick="markWrong()">❌ Chưa nhớ</button>
+    <button class="btn btn-skip" onclick="nextCard()">⏭ Bỏ qua</button>
+    <button class="btn btn-correct" onclick="markCorrect()">✅ Nhớ rồi!</button>
+  </div>
+
+  <!-- NAV BUTTONS -->
+  <div class="nav-row" id="navRow">
+    <button class="btn btn-outline" onclick="prevCard()">← Trước</button>
+    <button class="btn btn-navy" onclick="flipCard()" id="flipBtn">Xem đáp án</button>
+    <button class="btn btn-outline" onclick="nextCard()">Tiếp →</button>
+  </div>
+
+  <!-- COMPLETION -->
+  <div class="completion" id="completion">
+    <div class="emoji">🎉</div>
+    <h2>Hoàn thành!</h2>
+    <p>Bạn đã ôn tập xong bộ thẻ này.<br>Xem kết quả bên dưới:</p>
+    <div class="score-grid">
+      <div class="score-box green">
+        <div class="num" id="finalCorrect">0</div>
+        <div class="lbl">✅ Đúng</div>
+      </div>
+      <div class="score-box red">
+        <div class="num" id="finalWrong">0</div>
+        <div class="lbl">❌ Sai</div>
+      </div>
+      <div class="score-box blue">
+        <div class="num" id="finalPct">0%</div>
+        <div class="lbl">📊 Tỉ lệ</div>
+      </div>
+    </div>
+    <button class="btn btn-navy" onclick="reviewWrong()" id="reviewWrongBtn" style="margin-bottom:10px;width:100%">
+      ❌ Ôn lại câu sai
+    </button>
+    <button class="btn btn-gold" onclick="resetAll()" style="width:100%">
+      🔄 Làm lại từ đầu
+    </button>
+  </div>
+</div>
+
+<!-- SIDEBAR TOGGLE -->
+<button class="sidebar-toggle" onclick="toggleSidebar()" title="Xem tất cả câu hỏi">☰</button>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h3>📋 Danh sách 128 câu</h3>
+    <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
+  </div>
+  <div class="sidebar-list" id="sidebarList"></div>
+</div>
+
+<script>
+const CARDS = [{"id": 1, "q": "What is the form of government of the United States?", "a_en": "Republic / Constitution-based federal republic / Representative democracy", "a_vi": "Cộng Hòa / Cộng Hòa liên bang dựa trên Hiến Pháp / Dân Chủ đại diện", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 2, "q": "What is the supreme law of the land?", "a_en": "The (U.S.) Constitution", "a_vi": "Hiến pháp Hoa Kỳ", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 3, "q": "Name one thing the U.S. Constitution does.", "a_en": "Forms the government / Defines powers of government / Protects the rights of the people", "a_vi": "Thiết lập Chính phủ / Mô tả quyền hạn Chính phủ / Bảo vệ quyền cơ bản của người dân", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 4, "q": "The U.S. Constitution starts with the words \"We the People.\" What does \"We the People\" mean?", "a_en": "Self-government / Popular sovereignty / Consent of the governed / Social contract", "a_vi": "Tự quản / Chủ quyền phổ biến / Sự ưng thuận của nhân dân / Khế ước xã hội", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 5, "q": "How are changes made to the U.S. Constitution?", "a_en": "Amendments / The amendment process", "a_vi": "Tu chính án / Quy trình tu chính", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 6, "q": "What does the Bill of Rights protect?", "a_en": "The basic rights of Americans / Rights of people living in the United States", "a_vi": "Các quyền cơ bản của công dân Hoa Kỳ / Các quyền của những người sống ở Hoa Kỳ", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 7, "q": "How many amendments does the U.S. Constitution have?", "a_en": "Twenty-seven (27)", "a_vi": "Hai mươi bảy (27)", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 8, "q": "Why is the Declaration of Independence important?", "a_en": "It says America is free from British control / All people are created equal / Identifies inherent rights", "a_vi": "Hoa Kỳ thoát khỏi sự kiểm soát của Anh / Mọi người sinh ra có quyền bình đẳng / Xác định các quyền vốn có", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 9, "q": "What founding document said the American colonies were free from Britain?", "a_en": "Declaration of Independence", "a_vi": "Tuyên ngôn Độc lập", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 10, "q": "Name two important ideas from the Declaration of Independence and the U.S. Constitution.", "a_en": "Equality / Liberty / Social contract / Natural rights / Limited government / Self-government", "a_vi": "Bình đẳng / Tự do / Khế ước xã hội / Quyền tự nhiên / Nhà nước quyền lực hạn chế / Tự quản (chọn 2)", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 11, "q": "The words \"Life, Liberty, and the pursuit of Happiness\" are in what founding document?", "a_en": "Declaration of Independence", "a_vi": "Tuyên ngôn Độc lập", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 12, "q": "What is the economic system of the United States?", "a_en": "Capitalism / Free market economy", "a_vi": "Kinh tế tư bản / Kinh tế thị trường tự do", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 13, "q": "What is the rule of law?", "a_en": "Everyone must follow the law / Leaders must obey the law / No one is above the law", "a_vi": "Mọi người phải tuân theo luật / Các nhà lãnh đạo phải tuân theo luật / Không ai đứng trên pháp luật", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 14, "q": "Many documents influenced the U.S. Constitution. Name one.", "a_en": "Declaration of Independence / Federalist Papers / Mayflower Compact / Articles of Confederation / Iroquois Great Law of Peace", "a_vi": "Tuyên ngôn Độc lập / Luận cương Liên bang / Hiệp ước Mayflower / Các điều khoản Hợp bang / Luật Hòa bình Iroquois", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 15, "q": "There are three branches of government. Why?", "a_en": "So one part does not become too powerful / Checks and balances / Separation of powers", "a_vi": "Để ngăn một nhánh quá quyền lực / Kiểm soát và cân bằng / Phân quyền", "cat": "A: Principles of American Government", "color": "#0C3060"}, {"id": 16, "q": "Name the three branches of government.", "a_en": "Legislative, Executive, and Judicial", "a_vi": "Lập pháp, Hành pháp và Tư pháp", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 17, "q": "The President of the United States is in charge of which branch of government?", "a_en": "Executive branch", "a_vi": "Nhánh hành pháp", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 18, "q": "What part of the federal government writes laws?", "a_en": "(U.S.) Congress / Legislative branch", "a_vi": "Quốc hội / Nhánh Lập Pháp", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 19, "q": "What are the two parts of the U.S. Congress?", "a_en": "The Senate and House of Representatives", "a_vi": "Thượng Viện và Hạ Viện", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 20, "q": "Name one power of the U.S. Congress.", "a_en": "Writes laws / Declares war / Makes the federal budget", "a_vi": "Viết luật / Tuyên bố chiến tranh / Tạo ngân sách liên bang", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 21, "q": "How many U.S. senators are there?", "a_en": "One hundred (100)", "a_vi": "Một trăm (100)", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 22, "q": "How long is a term for a U.S. senator?", "a_en": "Six (6) years", "a_vi": "Sáu (6) năm", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 23, "q": "Who is one of your state's U.S. senators now?", "a_en": "Answers will vary by state", "a_vi": "Câu trả lời tùy theo tiểu bang của bạn", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 24, "q": "How many voting members are in the House of Representatives?", "a_en": "Four hundred thirty-five (435)", "a_vi": "Bốn trăm ba mươi lăm (435)", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 25, "q": "How long is a term for a member of the House of Representatives?", "a_en": "Two (2) years", "a_vi": "Hai (2) năm", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 26, "q": "Why do U.S. representatives serve shorter terms than U.S. senators?", "a_en": "To more closely follow public opinion", "a_vi": "Để theo dõi sát sao dư luận hơn", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 27, "q": "How many senators does each state have?", "a_en": "Two (2)", "a_vi": "Hai (2)", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 28, "q": "Why does each state have two senators?", "a_en": "Equal representation / The Great Compromise (Connecticut Compromise)", "a_vi": "Đại diện bình đẳng / Thỏa Hiệp Lớn (Thỏa Hiệp Connecticut)", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 29, "q": "Name your U.S. representative.", "a_en": "Answers will vary by district", "a_vi": "Câu trả lời tùy theo khu vực bầu cử của bạn", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 30, "q": "What is the name of the Speaker of the House of Representatives now?", "a_en": "Mike Johnson (2025) — check uscis.gov/testupdates", "a_vi": "Mike Johnson (2025) — kiểm tra uscis.gov/testupdates để cập nhật", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 31, "q": "Who does a U.S. senator represent?", "a_en": "Citizens of their state", "a_vi": "Công dân tiểu bang của họ", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 32, "q": "Who elects U.S. senators?", "a_en": "Citizens from their state", "a_vi": "Công dân tiểu bang của họ", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 33, "q": "Who does a member of the House of Representatives represent?", "a_en": "Citizens in their congressional district", "a_vi": "Công dân trong quận (quốc hội) của họ", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 34, "q": "Who elects members of the House of Representatives?", "a_en": "Citizens from their congressional district", "a_vi": "Công dân từ quận (quốc hội) của họ", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 35, "q": "Some states have more representatives than other states. Why?", "a_en": "Because of the state's population", "a_vi": "Vì dân số của tiểu bang", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 36, "q": "The President of the United States is elected for how many years?", "a_en": "Four (4) years", "a_vi": "Bốn (4) năm", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 37, "q": "The President of the United States can serve only two terms. Why?", "a_en": "Because of the 22nd Amendment / To keep the President from becoming too powerful", "a_vi": "Vì Tu chính án thứ 22 / Để giữ Tổng thống không quá quyền lực", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 38, "q": "What is the name of the President of the United States now?", "a_en": "Donald J. Trump (2025) — check uscis.gov/testupdates", "a_vi": "Donald J. Trump (2025) — kiểm tra uscis.gov/testupdates để cập nhật", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 39, "q": "What is the name of the Vice President of the United States now?", "a_en": "JD Vance (2025) — check uscis.gov/testupdates", "a_vi": "JD Vance (2025) — kiểm tra uscis.gov/testupdates để cập nhật", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 40, "q": "If the President can no longer serve, who becomes President?", "a_en": "The Vice President", "a_vi": "Phó Tổng thống", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 41, "q": "Name one power of the President.", "a_en": "Signs bills into law / Vetoes bills / Commander in Chief / Chief diplomat / Enforces laws", "a_vi": "Ký dự luật thành luật / Phủ quyết / Tổng tư lệnh quân đội / Trưởng ngoại giao / Thi hành luật", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 42, "q": "Who is Commander in Chief of the U.S. military?", "a_en": "The President", "a_vi": "Tổng thống", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 43, "q": "Who signs bills to become laws?", "a_en": "The President", "a_vi": "Tổng thống", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 44, "q": "Who vetoes bills?", "a_en": "The President", "a_vi": "Tổng thống", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 45, "q": "Who appoints federal judges?", "a_en": "The President", "a_vi": "Tổng thống", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 46, "q": "The executive branch has many parts. Name one.", "a_en": "President / Cabinet / Federal departments and agencies", "a_vi": "Tổng thống / Nội các / Các sở và cơ quan liên bang", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 47, "q": "What does the President's Cabinet do?", "a_en": "Advises the President", "a_vi": "Cố vấn cho Tổng thống", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 48, "q": "What are two Cabinet-level positions?", "a_en": "Attorney General / Secretary of State / Secretary of Defense / Vice President (any 2)", "a_vi": "Tổng chưởng lý / Ngoại trưởng / Bộ trưởng Quốc phòng / Phó Tổng thống (chọn 2)", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 49, "q": "Why is the Electoral College important?", "a_en": "It decides who is elected President / Compromise between popular election and congressional selection", "a_vi": "Quyết định ai được bầu làm Tổng thống / Cân bằng giữa bầu cử phổ thông và lựa chọn của Quốc hội", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 50, "q": "What is one part of the judicial branch?", "a_en": "Supreme Court / Federal Courts", "a_vi": "Tòa án Tối cao / Tòa án liên bang", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 51, "q": "What does the judicial branch do?", "a_en": "Reviews laws / Explains laws / Resolves disputes / Decides if a law goes against the Constitution", "a_vi": "Xem xét luật / Giải thích luật / Giải quyết tranh chấp / Xác định luật có vi hiến không", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 52, "q": "What is the highest court in the United States?", "a_en": "The Supreme Court", "a_vi": "Tòa án Tối cao", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 53, "q": "How many seats are on the Supreme Court?", "a_en": "Nine (9)", "a_vi": "Chín (9)", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 54, "q": "How many Supreme Court justices are usually needed to decide a case?", "a_en": "Five (5)", "a_vi": "Năm (5)", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 55, "q": "How long do Supreme Court justices serve?", "a_en": "For life / Lifetime appointment / Until retirement", "a_vi": "Suốt đời / Nhiệm kỳ trọn đời / Cho đến khi nghỉ hưu", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 56, "q": "Supreme Court justices serve for life. Why?", "a_en": "To be independent of politics / To limit outside political influence", "a_vi": "Để độc lập về chính trị / Để hạn chế ảnh hưởng chính trị bên ngoài", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 57, "q": "Who is the Chief Justice of the United States now?", "a_en": "John Roberts — check uscis.gov/testupdates", "a_vi": "John Roberts — kiểm tra uscis.gov/testupdates để cập nhật", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 58, "q": "Name one power that is only for the federal government.", "a_en": "Print money / Declare war / Create an army / Make treaties / Set foreign policy", "a_vi": "In tiền / Tuyên chiến / Thành lập quân đội / Ký hòa ước / Thiết lập chính sách đối ngoại", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 59, "q": "Name one power that is only for the states.", "a_en": "Provide education / Police protection / Fire departments / Give driver's licenses / Approve zoning", "a_vi": "Cung cấp giáo dục / Bảo vệ an ninh / Cứu hỏa / Cấp bằng lái / Quy hoạch đất đai", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 60, "q": "What is the purpose of the 10th Amendment?", "a_en": "Powers not given to the federal government belong to the states or the people", "a_vi": "Quyền lực không trao cho liên bang thuộc về các tiểu bang hoặc nhân dân", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 61, "q": "Who is the governor of your state now?", "a_en": "Answers will vary by state", "a_vi": "Câu trả lời tùy theo tiểu bang của bạn", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 62, "q": "What is the capital of your state?", "a_en": "Answers will vary by state", "a_vi": "Câu trả lời tùy theo tiểu bang của bạn", "cat": "B: System of Government", "color": "#1a4a8a"}, {"id": 63, "q": "There are four amendments to the U.S. Constitution about who can vote. Describe one of them.", "a_en": "Citizens 18+ can vote / No poll tax / Women and men can vote / Male citizen of any race can vote", "a_vi": "Công dân từ 18 tuổi / Không phải trả thuế để bầu cử / Nam nữ đều được bầu cử / Công dân nam mọi chủng tộc", "cat": "C: Rights & Responsibilities", "color": "#2d6e4e"}, {"id": 64, "q": "Who can vote in federal elections, run for federal office, and serve on a jury in the United States?", "a_en": "U.S. Citizens", "a_vi": "Công dân Hoa Kỳ", "cat": "C: Rights & Responsibilities", "color": "#2d6e4e"}, {"id": 65, "q": "What are three rights of everyone living in the United States?", "a_en": "Freedom of speech / Freedom of religion / Freedom of assembly / Right to bear arms / Freedom to petition", "a_vi": "Tự do ngôn luận / Tự do tôn giáo / Tự do hội họp / Quyền mang vũ khí / Tự do kiến nghị (chọn 3)", "cat": "C: Rights & Responsibilities", "color": "#2d6e4e"}, {"id": 66, "q": "What do we show loyalty to when we say the Pledge of Allegiance?", "a_en": "The United States / The flag", "a_vi": "Hoa Kỳ / Quốc kỳ", "cat": "C: Rights & Responsibilities", "color": "#2d6e4e"}, {"id": 67, "q": "Name two promises that new citizens make in the Oath of Allegiance.", "a_en": "Give up loyalty to other countries / Defend the Constitution / Obey U.S. laws / Serve in military if needed / Be loyal to the U.S.", "a_vi": "Từ bỏ trung thành với quốc gia khác / Bảo vệ Hiến pháp / Tuân thủ luật Mỹ / Phục vụ quân đội nếu cần (chọn 2)", "cat": "C: Rights & Responsibilities", "color": "#2d6e4e"}, {"id": 68, "q": "How can people become United States citizens?", "a_en": "Naturalize / Derive citizenship / Be born in the United States", "a_vi": "Nhập tịch / Nhận được quốc tịch / Sinh ra ở Hoa Kỳ", "cat": "C: Rights & Responsibilities", "color": "#2d6e4e"}, {"id": 69, "q": "What are two examples of civic participation in the United States?", "a_en": "Vote / Run for office / Join a political party / Help with a campaign / Join a civic group / Contact elected officials", "a_vi": "Bỏ phiếu / Tranh cử / Tham gia đảng chính trị / Tham gia chiến dịch / Liên hệ quan chức dân cử (chọn 2)", "cat": "C: Rights & Responsibilities", "color": "#2d6e4e"}, {"id": 70, "q": "What is one way Americans can serve their country?", "a_en": "Vote / Pay taxes / Obey the law / Serve in the military / Run for office / Work for government", "a_vi": "Bỏ phiếu / Đóng thuế / Tuân theo luật / Phục vụ quân đội / Tranh cử / Làm việc cho chính phủ", "cat": "C: Rights & Responsibilities", "color": "#2d6e4e"}, {"id": 71, "q": "Why is it important to pay federal taxes?", "a_en": "Required by law / Funds the federal government / Required by the 16th Amendment / Civic duty", "a_vi": "Pháp luật bắt buộc / Duy trì ngân sách liên bang / Tu chính án 16 bắt buộc / Nghĩa vụ công dân", "cat": "C: Rights & Responsibilities", "color": "#2d6e4e"}, {"id": 72, "q": "It is important for all men age 18 through 25 to register for the Selective Service. Name one reason why.", "a_en": "Required by law / Civic duty / Makes the draft fair, if needed", "a_vi": "Pháp luật bắt buộc / Nghĩa vụ công dân / Công bằng hóa lựa chọn nghĩa vụ nếu cần", "cat": "C: Rights & Responsibilities", "color": "#2d6e4e"}, {"id": 73, "q": "The colonists came to America for many reasons. Name one.", "a_en": "Freedom / Political liberty / Religious freedom / Economic opportunity / Escape persecution", "a_vi": "Tự do / Tự do chính trị / Tự do tôn giáo / Cơ hội kinh tế / Tránh sự áp bức", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 74, "q": "Who lived in America before the Europeans arrived?", "a_en": "American Indians / Native Americans", "a_vi": "Người Mỹ da đỏ / Người Mỹ bản địa", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 75, "q": "What group of people was taken and sold as slaves?", "a_en": "Africans / People from Africa", "a_vi": "Người châu Phi / Những người từ châu Phi", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 76, "q": "What war did the Americans fight to win independence from Britain?", "a_en": "The American Revolution / The Revolutionary War / War for American Independence", "a_vi": "Cuộc Cách mạng Mỹ / Chiến tranh Cách mạng Mỹ / Chiến tranh vì Độc lập", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 77, "q": "Name one reason why the Americans declared independence from Britain.", "a_en": "High taxes / Taxation without representation / British soldiers in homes / No self-government / Boston Massacre / Stamp Act", "a_vi": "Thuế cao / Đóng thuế không có đại diện / Lính Anh đóng quân / Không có tự chủ / Thảm sát Boston / Đạo luật Tem", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 78, "q": "Who wrote the Declaration of Independence?", "a_en": "(Thomas) Jefferson", "a_vi": "(Thomas) Jefferson", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 79, "q": "When was the Declaration of Independence adopted?", "a_en": "July 4, 1776", "a_vi": "Ngày 4 tháng 7 năm 1776", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 80, "q": "The American Revolution had many important events. Name one.", "a_en": "Battle of Bunker Hill / Declaration of Independence / Battle of Saratoga / Valley Forge / Battle of Yorktown", "a_vi": "Trận Bunker Hill / Tuyên ngôn Độc lập / Trận Saratoga / Valley Forge / Trận Yorktown", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 81, "q": "There were 13 original states. Name five.", "a_en": "New Hampshire / Massachusetts / Rhode Island / Connecticut / New York / New Jersey / Pennsylvania / Delaware / Maryland / Virginia / North Carolina / South Carolina / Georgia (name any 5)", "a_vi": "New Hampshire, Massachusetts, Rhode Island, Connecticut, New York, New Jersey, Pennsylvania, Delaware, Maryland, Virginia, North Carolina, South Carolina, Georgia (chọn 5)", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 82, "q": "What founding document was written in 1787?", "a_en": "The (U.S.) Constitution", "a_vi": "Hiến pháp Hoa Kỳ", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 83, "q": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.", "a_en": "(James) Madison / (Alexander) Hamilton / (John) Jay / Publius", "a_vi": "(James) Madison / (Alexander) Hamilton / (John) Jay / Publius", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 84, "q": "Why were the Federalist Papers important?", "a_en": "They helped people understand the Constitution / They supported passing the Constitution", "a_vi": "Giúp mọi người hiểu về Hiến pháp / Ủng hộ thông qua Hiến pháp", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 85, "q": "Benjamin Franklin is famous for many things. Name one.", "a_en": "Founded first free public libraries / First Postmaster General / Helped write Declaration / Inventor / Diplomat", "a_vi": "Lập thư viện miễn phí đầu tiên / Tổng Bưu điện đầu tiên / Tham gia soạn Tuyên ngôn / Nhà Sáng Chế / Nhà Ngoại giao", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 86, "q": "George Washington is famous for many things. Name one.", "a_en": "\"Father of Our Country\" / First President / General of Continental Army / President of Constitutional Convention", "a_vi": "\"Người cha của Đất nước\" / Tổng thống đầu tiên / Tổng tư lệnh Lục quân Lục địa / Chủ tịch Hội nghị Lập hiến", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 87, "q": "Thomas Jefferson is famous for many things. Name one.", "a_en": "Wrote the Declaration of Independence / 3rd President / Louisiana Purchase / First Secretary of State / Founded UVA", "a_vi": "Soạn Tuyên ngôn Độc lập / Tổng thống thứ 3 / Mua Louisiana / Ngoại trưởng đầu tiên / Thành lập Đại học Virginia", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 88, "q": "James Madison is famous for many things. Name one.", "a_en": "\"Father of the Constitution\" / 4th President / President during War of 1812 / Wrote Federalist Papers", "a_vi": "\"Cha đẻ của Hiến Pháp\" / Tổng thống thứ 4 / Tổng thống trong Chiến tranh 1812 / Viết Luận cương Liên bang", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 89, "q": "Alexander Hamilton is famous for many things. Name one.", "a_en": "First Secretary of Treasury / Wrote Federalist Papers / Helped establish First Bank of U.S. / Aide to Washington", "a_vi": "Bộ trưởng Ngân khố đầu tiên / Viết Luận cương Liên bang / Lập Ngân hàng đầu tiên / Phụ tá cho Washington", "cat": "D: Colonial Period & Independence", "color": "#7a3b1e"}, {"id": 90, "q": "What territory did the United States buy from France in 1803?", "a_en": "The Louisiana Territory / Louisiana", "a_vi": "Lãnh thổ Louisiana / Louisiana", "cat": "E: American History 1800s", "color": "#6b2d6b"}, {"id": 91, "q": "Name one war fought by the United States in the 1800s.", "a_en": "War of 1812 / Mexican-American War / Civil War / Spanish-American War", "a_vi": "Chiến tranh 1812 / Chiến tranh Mexico-Mỹ / Nội chiến / Chiến tranh Tây Ban Nha-Mỹ", "cat": "E: American History 1800s", "color": "#6b2d6b"}, {"id": 92, "q": "Name the U.S. war between the North and the South.", "a_en": "The Civil War", "a_vi": "Nội chiến", "cat": "E: American History 1800s", "color": "#6b2d6b"}, {"id": 93, "q": "The Civil War had many important events. Name one.", "a_en": "Battle of Fort Sumter / Emancipation Proclamation / Battle of Gettysburg / Sherman's March / Surrender at Appomattox / Lincoln assassinated", "a_vi": "Trận Fort Sumter / Tuyên ngôn Giải phóng Nô lệ / Trận Gettysburg / Cuộc tiến quân Sherman / Đầu hàng ở Appomattox / Lincoln bị ám sát", "cat": "E: American History 1800s", "color": "#6b2d6b"}, {"id": 94, "q": "Abraham Lincoln is famous for many things. Name one.", "a_en": "Freed the slaves (Emancipation Proclamation) / Saved the Union / Led U.S. during Civil War / 16th President / Gettysburg Address", "a_vi": "Giải phóng nô lệ / Cứu Liên bang / Lãnh đạo trong Nội chiến / Tổng thống thứ 16 / Diễn văn Gettysburg", "cat": "E: American History 1800s", "color": "#6b2d6b"}, {"id": 95, "q": "What did the Emancipation Proclamation do?", "a_en": "Freed the slaves / Freed slaves in the Confederacy / Freed slaves in Confederate states", "a_vi": "Giải phóng nô lệ / Giải phóng nô lệ ở phe Liên hiệp / Giải phóng nô lệ ở các bang miền Nam", "cat": "E: American History 1800s", "color": "#6b2d6b"}, {"id": 96, "q": "What U.S. war ended slavery?", "a_en": "The Civil War", "a_vi": "Nội chiến", "cat": "E: American History 1800s", "color": "#6b2d6b"}, {"id": 97, "q": "What amendment gives citizenship to all persons born in the United States?", "a_en": "14th Amendment", "a_vi": "Tu chính án thứ 14", "cat": "E: American History 1800s", "color": "#6b2d6b"}, {"id": 98, "q": "When did all men get the right to vote?", "a_en": "After the Civil War / During Reconstruction / 15th Amendment / 1870", "a_vi": "Sau Nội chiến / Trong Thời kỳ Tái thiết / Tu chính án 15 / 1870", "cat": "E: American History 1800s", "color": "#6b2d6b"}, {"id": 99, "q": "Name one leader of the women's rights movement in the 1800s.", "a_en": "Susan B. Anthony / Elizabeth Cady Stanton / Sojourner Truth / Harriet Tubman / Lucretia Mott / Lucy Stone", "a_vi": "Susan B. Anthony / Elizabeth Cady Stanton / Sojourner Truth / Harriet Tubman / Lucretia Mott / Lucy Stone", "cat": "E: American History 1800s", "color": "#6b2d6b"}, {"id": 100, "q": "Name one war fought by the United States in the 1900s.", "a_en": "World War I / World War II / Korean War / Vietnam War / (Persian) Gulf War", "a_vi": "Thế chiến I / Thế chiến II / Chiến tranh Triều Tiên / Chiến tranh Việt Nam / Chiến tranh Vùng Vịnh", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 101, "q": "Why did the United States enter World War I?", "a_en": "Germany attacked U.S. ships / To support Allied Powers / To oppose Central Powers", "a_vi": "Đức tấn công tàu Mỹ / Ủng hộ phe Đồng Minh / Chống lại Liên minh Trung tâm", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 102, "q": "When did all women get the right to vote?", "a_en": "1920 / After World War I / 19th Amendment", "a_vi": "1920 / Sau Thế chiến I / Tu chính án thứ 19", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 103, "q": "What was the Great Depression?", "a_en": "Longest economic recession in modern history", "a_vi": "Cuộc suy thoái kinh tế dài nhất trong lịch sử hiện đại", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 104, "q": "When did the Great Depression start?", "a_en": "The Great Crash (1929) / Stock market crash of 1929", "a_vi": "Cuộc Đại Sụp Đổ (1929) / Sụp đổ thị trường chứng khoán năm 1929", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 105, "q": "Who was President during the Great Depression and World War II?", "a_en": "(Franklin) Roosevelt", "a_vi": "(Franklin) Roosevelt", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 106, "q": "Why did the United States enter World War II?", "a_en": "(Bombing of) Pearl Harbor / Japanese attacked Pearl Harbor / To support Allied Powers / To oppose Axis Powers", "a_vi": "(Vụ đánh bom) Trân Châu Cảng / Nhật tấn công Trân Châu Cảng / Ủng hộ Đồng Minh / Chống Phe Trục", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 107, "q": "Dwight Eisenhower is famous for many things. Name one.", "a_en": "General in WWII / President at end of Korean War / 34th President / Signed Federal-Aid Highway Act 1956", "a_vi": "Tướng trong Thế chiến II / Tổng thống cuối Chiến tranh Triều Tiên / Tổng thống thứ 34 / Ký Đạo luật Xa lộ 1956", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 108, "q": "Who was the United States' main rival during the Cold War?", "a_en": "Soviet Union / USSR / Russia", "a_vi": "Liên Xô / USSR / Nga", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 109, "q": "During the Cold War, what was one main concern of the United States?", "a_en": "Communism / Nuclear war", "a_vi": "Chủ nghĩa Cộng sản / Chiến tranh hạt nhân", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 110, "q": "Why did the United States enter the Korean War?", "a_en": "To stop the spread of communism", "a_vi": "Để ngăn chặn sự lây lan của Chủ nghĩa Cộng sản", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 111, "q": "Why did the United States enter the Vietnam War?", "a_en": "To stop the spread of communism", "a_vi": "Để ngăn chặn sự lây lan của Chủ nghĩa Cộng sản", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 112, "q": "What did the civil rights movement do?", "a_en": "Fought to end racial discrimination", "a_vi": "Đấu tranh để kết thúc phân biệt chủng tộc", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 113, "q": "Martin Luther King, Jr. is famous for many things. Name one.", "a_en": "Fought for civil rights / Worked for equality for all Americans", "a_vi": "Đấu tranh vì dân quyền / Nỗ lực vì sự bình đẳng cho mọi công dân Mỹ", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 114, "q": "Why did the United States enter the Persian Gulf War?", "a_en": "To force the Iraqi military from Kuwait", "a_vi": "Để buộc quân đội Iraq rút khỏi Kuwait", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 115, "q": "What major event happened on September 11, 2001 in the United States?", "a_en": "Terrorists attacked the United States", "a_vi": "Những tên khủng bố tấn công Hoa Kỳ", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 116, "q": "Name one U.S. military conflict after the September 11, 2001 attacks.", "a_en": "(Global) War on Terror / War in Afghanistan / War in Iraq", "a_vi": "Chiến tranh chống khủng bố / Chiến tranh ở Afghanistan / Chiến tranh ở Iraq", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 117, "q": "Name one American Indian tribe in the United States.", "a_en": "Cherokee / Navajo / Sioux / Apache / Cheyenne / Lakota / Mohawk / Pueblo / Seminole (any 1)", "a_vi": "Cherokee / Navajo / Sioux / Apache / Cheyenne / Lakota / Mohawk / Pueblo / Seminole (chọn 1)", "cat": "F: Recent American History", "color": "#8B4513"}, {"id": 118, "q": "Name one example of an American innovation.", "a_en": "Light bulb / Airplane / Automobile / Skyscrapers / Assembly line / Landing on the moon / Integrated circuit", "a_vi": "Bóng đèn / Máy bay / Ô tô / Tòa nhà cao tầng / Dây chuyền lắp ráp / Đặt chân lên mặt trăng / Vi mạch", "cat": "G: Symbols & Holidays", "color": "#B8860B"}, {"id": 119, "q": "What is the capital of the United States?", "a_en": "Washington, D.C.", "a_vi": "Washington, D.C.", "cat": "G: Symbols & Holidays", "color": "#B8860B"}, {"id": 120, "q": "Where is the Statue of Liberty?", "a_en": "New York (Harbor) / Liberty Island", "a_vi": "(Bến cảng) New York / Đảo Tự do", "cat": "G: Symbols & Holidays", "color": "#B8860B"}, {"id": 121, "q": "Why does the flag have 13 stripes?", "a_en": "Because there were 13 original colonies / The stripes represent the original colonies", "a_vi": "Vì có 13 thuộc địa đầu tiên / Các sọc biểu trưng cho những thuộc địa đầu tiên", "cat": "G: Symbols & Holidays", "color": "#B8860B"}, {"id": 122, "q": "Why does the flag have 50 stars?", "a_en": "One star for each state / Each star represents a state / There are 50 states", "a_vi": "Một ngôi sao cho mỗi bang / Mỗi ngôi sao biểu trưng cho một bang / Có 50 bang", "cat": "G: Symbols & Holidays", "color": "#B8860B"}, {"id": 123, "q": "What is the name of the national anthem?", "a_en": "The Star-Spangled Banner", "a_vi": "The Star-Spangled Banner (Lá cờ lấp lánh ánh sao)", "cat": "G: Symbols & Holidays", "color": "#B8860B"}, {"id": 124, "q": "The Nation's first motto was \"E Pluribus Unum.\" What does that mean?", "a_en": "Out of many, one / We all become one", "a_vi": "Từ nhiều hợp thành một / Tất cả chúng ta trở thành một", "cat": "G: Symbols & Holidays", "color": "#B8860B"}, {"id": 125, "q": "What is Independence Day?", "a_en": "A holiday to celebrate U.S. independence from Britain / The country's birthday", "a_vi": "Ngày lễ ăn mừng độc lập khỏi Anh / Ngày quốc khánh của Hoa Kỳ", "cat": "G: Symbols & Holidays", "color": "#B8860B"}, {"id": 126, "q": "Name three national U.S. holidays.", "a_en": "New Year's Day / MLK Day / Presidents Day / Memorial Day / Independence Day / Labor Day / Columbus Day / Veterans Day / Thanksgiving / Christmas", "a_vi": "Ngày Đầu năm / Ngày MLK / Ngày Tổng thống / Ngày Tưởng niệm / Ngày Độc lập / Ngày Lao động / Ngày Columbus / Ngày Cựu chiến binh / Lễ Tạ ơn / Giáng sinh (chọn 3)", "cat": "G: Symbols & Holidays", "color": "#B8860B"}, {"id": 127, "q": "What is Memorial Day?", "a_en": "A holiday to honor soldiers who died in military service", "a_vi": "Ngày lễ tưởng niệm quân nhân đã hy sinh trong quân ngũ", "cat": "G: Symbols & Holidays", "color": "#B8860B"}, {"id": 128, "q": "What is Veterans Day?", "a_en": "A holiday to honor people in the U.S. military / Honor people who have served in the military", "a_vi": "Ngày lễ tôn vinh các cựu chiến binh trong quân đội Hoa Kỳ", "cat": "G: Symbols & Holidays", "color": "#B8860B"}];
+
+let deck = [];
+let currentIdx = 0;
+let isFlipped = false;
+let scores = {};  // id -> 'correct' | 'wrong'
+
+function applyFilter() {
+  const f = document.getElementById('catFilter').value;
+  if (f === 'wrong') {
+    deck = CARDS.filter(c => scores[c.id] === 'wrong');
+    if (deck.length === 0) { alert('Chưa có câu nào bị đánh dấu sai!'); return; }
+  } else if (f === 'all') {
+    deck = [...CARDS];
+  } else {
+    deck = CARDS.filter(c => c.cat === f);
+  }
+  currentIdx = 0;
+  document.getElementById('completion').classList.remove('active');
+  document.getElementById('cardArea').querySelector('.card-counter').style.display = '';
+  document.getElementById('flashcard').parentElement.style.display = '';
+  document.getElementById('navRow').style.display = '';
+  showCard();
+  buildSidebar();
+}
+
+function shuffleDeck() {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  currentIdx = 0;
+  showCard();
+}
+
+function showCard() {
+  if (currentIdx >= deck.length) { showCompletion(); return; }
+  const card = deck[currentIdx];
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('actionRow').style.display = 'none';
+  document.getElementById('navRow').style.display = 'flex';
+  document.getElementById('flipBtn').textContent = 'Xem đáp án';
+
+  // Front
+  document.getElementById('catBadge').textContent = card.cat;
+  document.getElementById('qNum').textContent = 'QUESTION ' + card.id;
+  document.getElementById('qText').textContent = card.q;
+
+  // Back
+  document.getElementById('catBadgeBack').textContent = card.cat;
+  document.getElementById('answerEn').textContent = card.a_en;
+  document.getElementById('answerVi').textContent = '🇻🇳 ' + card.a_vi;
+
+  // Counter
+  document.getElementById('curNum').textContent = currentIdx + 1;
+  document.getElementById('totalNum').textContent = deck.length;
+
+  // Progress
+  const done = Object.keys(scores).length;
+  const total = CARDS.length;
+  const pct = Math.round(done / total * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Câu ${currentIdx + 1} / ${deck.length}`;
+  document.getElementById('progressPct').textContent = pct + '%';
+
+  // Header stats
+  const correct = Object.values(scores).filter(v => v === 'correct').length;
+  const wrong = Object.values(scores).filter(v => v === 'wrong').length;
+  document.getElementById('hCorrect').textContent = correct;
+  document.getElementById('hWrong').textContent = wrong;
+  document.getElementById('hLeft').textContent = total - done;
+
+  // Sidebar highlight
+  document.querySelectorAll('.sidebar-item').forEach(el => {
+    el.classList.toggle('active', parseInt(el.dataset.id) === card.id);
+  });
+  // Scroll sidebar to active
+  const activeEl = document.querySelector('.sidebar-item.active');
+  if (activeEl) activeEl.scrollIntoView({block:'nearest'});
+}
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', isFlipped);
+  if (isFlipped) {
+    document.getElementById('actionRow').style.display = 'flex';
+    document.getElementById('navRow').style.display = 'none';
+  } else {
+    document.getElementById('actionRow').style.display = 'none';
+    document.getElementById('navRow').style.display = 'flex';
+  }
+}
+
+function markCorrect() {
+  scores[deck[currentIdx].id] = 'correct';
+  updateSidebarItem(deck[currentIdx].id, 'correct');
+  nextCard();
+}
+
+function markWrong() {
+  scores[deck[currentIdx].id] = 'wrong';
+  updateSidebarItem(deck[currentIdx].id, 'wrong');
+  nextCard();
+}
+
+function nextCard() {
+  if (currentIdx < deck.length - 1) {
+    currentIdx++;
+    showCard();
+  } else {
+    showCompletion();
+  }
+}
+
+function prevCard() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    showCard();
+  }
+}
+
+function showCompletion() {
+  const correct = Object.values(scores).filter(v => v === 'correct').length;
+  const wrong = Object.values(scores).filter(v => v === 'wrong').length;
+  const pct = Math.round(correct / (correct + wrong || 1) * 100);
+  document.getElementById('finalCorrect').textContent = correct;
+  document.getElementById('finalWrong').textContent = wrong;
+  document.getElementById('finalPct').textContent = pct + '%';
+  document.getElementById('completion').classList.add('active');
+  document.querySelector('.card-counter').style.display = 'none';
+  document.getElementById('flashcard').parentElement.style.display = 'none';
+  document.getElementById('actionRow').style.display = 'none';
+  document.getElementById('navRow').style.display = 'none';
+  document.getElementById('reviewWrongBtn').style.display = wrong > 0 ? '' : 'none';
+}
+
+function reviewWrong() {
+  document.getElementById('catFilter').value = 'wrong';
+  applyFilter();
+}
+
+function resetAll() {
+  scores = {};
+  deck = [...CARDS];
+  currentIdx = 0;
+  document.getElementById('catFilter').value = 'all';
+  document.getElementById('completion').classList.remove('active');
+  document.querySelector('.card-counter').style.display = '';
+  document.getElementById('flashcard').parentElement.style.display = '';
+  document.getElementById('navRow').style.display = 'flex';
+  buildSidebar();
+  showCard();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('active');
+}
+
+function buildSidebar() {
+  const list = document.getElementById('sidebarList');
+  list.innerHTML = '';
+  CARDS.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'sidebar-item';
+    div.dataset.id = c.id;
+    const sc = scores[c.id];
+    div.innerHTML = `
+      <div class="num ${sc || ''}">${c.id}</div>
+      <div class="q-preview">${c.q}</div>`;
+    div.onclick = () => {
+      const idx = deck.findIndex(d => d.id === c.id);
+      if (idx >= 0) {
+        currentIdx = idx;
+        isFlipped = false;
+        document.getElementById('completion').classList.remove('active');
+        document.querySelector('.card-counter').style.display = '';
+        document.getElementById('flashcard').parentElement.style.display = '';
+        document.getElementById('navRow').style.display = 'flex';
+        showCard();
+      }
+      toggleSidebar();
+    };
+    list.appendChild(div);
+  });
+}
+
+function updateSidebarItem(id, status) {
+  const el = document.querySelector(`.sidebar-item[data-id="${id}"] .num`);
+  if (el) { el.className = 'num ' + status; }
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); isFlipped ? nextCard() : flipCard(); }
+  else if (e.key === 'ArrowLeft') { prevCard(); }
+  else if (e.key === 'ArrowUp' || e.key === 'g') { if (isFlipped) markCorrect(); }
+  else if (e.key === 'ArrowDown' || e.key === 'b') { if (isFlipped) markWrong(); }
+});
+
+// INIT
+deck = [...CARDS];
+buildSidebar();
+showCard();
+</script>
+</body>
+</html>
